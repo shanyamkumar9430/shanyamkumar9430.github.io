@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://shanyamkumar9430.github.io/og-image.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="photo.jpg?v=3">
+<link rel="preload" as="image" href="photo.jpg?v=3" fetchpriority="high">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0e1116;--panel:#161b23;--panel2:#1c232e;--ink:#f4f1e8;--muted:#a9b2bd;--line:#2a323e;--lime:#c8f169;--blue:#6db9ff;--amber:#ffb454;--pink:#ff8fb2}
@@ -19,7 +20,7 @@ html{scroll-behavior:smooth}
 body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
 a{color:var(--lime);text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.96);border-bottom:1px solid var(--line)}
 nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
 .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
 .logo span{color:var(--lime)}
@@ -87,8 +88,19 @@ h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin:
 #copied{color:var(--lime);font-weight:700;font-size:14px;min-height:22px;margin-top:12px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 38px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:820px){
-.hero{grid-template-columns:1fr;padding-top:40px}
-.portrait{max-width:400px;margin:0 auto}
+.hero{display:flex;flex-direction:column;gap:20px;padding:18px 0 26px;align-items:stretch}
+.portrait{order:-1;max-width:258px;margin:0 auto;width:100%}
+.portrait img{border-radius:22px}
+.name-tag{left:10px;top:10px;padding:7px 12px}
+h1{font-size:42px;margin:14px 0 12px}
+.hero p.lead{font-size:16px}
+.typing{margin-top:12px;font-size:16px}
+.buttons{margin-top:18px;gap:10px}
+.btn{padding:11px 18px;font-size:14.5px}
+.stats{padding-top:14px;gap:10px}
+.stat{padding:16px}.stat b{font-size:27px}
+section{padding-top:44px}
+nav{padding:11px 0}
 .about img{margin:0 auto}
 .stats{grid-template-columns:1fr 1fr}
 .work,.about,.skills-grid{grid-template-columns:1fr}
@@ -100,34 +112,33 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 38px;colo
 header,main,footer{position:relative;z-index:1}
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lime),var(--blue),var(--pink));z-index:50;box-shadow:0 0 12px var(--lime)}
 .hero{position:relative}
-.hero::before,.hero::after{content:"";position:absolute;height:2px;width:55%;pointer-events:none;background:linear-gradient(90deg,transparent,var(--lime),transparent);filter:drop-shadow(0 0 8px var(--lime));opacity:0;animation:streak 5s ease-in-out infinite}
+.hero::before,.hero::after{content:"";position:absolute;height:2px;width:55%;pointer-events:none;background:linear-gradient(90deg,transparent,var(--lime),transparent);filter:drop-shadow(0 0 8px var(--lime));opacity:0;animation:streak 3.6s ease-in-out infinite}
 .hero::before{top:12%;left:-10%;transform:rotate(-8deg)}
-.hero::after{bottom:8%;right:-10%;transform:rotate(-8deg);animation-delay:2.5s;background:linear-gradient(90deg,transparent,var(--blue),transparent);filter:drop-shadow(0 0 8px var(--blue))}
+.hero::after{bottom:8%;right:-10%;transform:rotate(-8deg);animation-delay:1.8s;background:linear-gradient(90deg,transparent,var(--blue),transparent);filter:drop-shadow(0 0 8px var(--blue))}
 @keyframes streak{0%{opacity:0;translate:-30% 0}18%{opacity:.9}38%,100%{opacity:0;translate:70% 0}}
-.hero>div:first-child{animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both}
-.portrait{animation:photoIn 1.25s .15s cubic-bezier(.16,.84,.24,1) both}
-@keyframes heroIn{from{opacity:0;transform:translateY(36px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes photoIn{0%{opacity:0;transform:translateY(52px) scale(.92);filter:blur(10px) brightness(1.7) saturate(.7);clip-path:inset(7% 7% 7% 7% round 28px)}55%{opacity:1;filter:blur(2px) brightness(1.18) saturate(1.05)}100%{opacity:1;transform:none;filter:none;clip-path:none}}
-.portrait img{animation:photoZoom 1.7s .15s cubic-bezier(.16,.84,.24,1) both}
-@keyframes photoZoom{from{transform:scale(1.13)}to{transform:scale(1)}}
-.name-tag{animation:tagIn .7s .95s cubic-bezier(.2,.8,.2,1) both}
+.hero>div:not(.thunder):not(.portrait){animation:heroIn .45s cubic-bezier(.2,.8,.2,1) both}
+.portrait{animation:photoIn .6s cubic-bezier(.16,.84,.24,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes photoIn{0%{opacity:0;transform:translateY(24px) scale(.96);filter:brightness(1.35)}100%{opacity:1;transform:none;filter:none}}
+.portrait img{animation:photoZoom .8s cubic-bezier(.16,.84,.24,1) both}
+@keyframes photoZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.name-tag{animation:tagIn .4s .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes tagIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* clean glow sweep across the photo only; no circle effects on the photo */
 .photo-sweep{position:absolute;inset:0;border-radius:28px;overflow:hidden;pointer-events:none;z-index:2}
 .photo-sweep::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34) 45%,rgba(200,241,105,.22) 58%,transparent);transform:translateX(-160%) skewX(-14deg);opacity:0}
-.portrait .photo-sweep::before{animation:photoSweep 1.15s .55s cubic-bezier(.2,.8,.2,1) both}
+.portrait .photo-sweep::before{animation:photoSweep .7s .25s cubic-bezier(.2,.8,.2,1) both}
 @keyframes photoSweep{0%{opacity:0;transform:translateX(-160%) skewX(-14deg)}18%{opacity:1}100%{opacity:0;transform:translateX(330%) skewX(-14deg)}}
 /* about photo: same cinematic reveal on scroll */
 .about-photo{position:relative;max-width:430px;width:100%}
 .about-photo img{max-width:none}
-.photo-reveal{opacity:0;transform:translateY(46px) scale(.95);filter:blur(7px) brightness(1.35);clip-path:inset(6% 6% 6% 6% round 26px);transition:opacity .9s ease,transform 1.05s cubic-bezier(.16,.84,.24,1),filter .9s ease,clip-path 1.05s cubic-bezier(.16,.84,.24,1)}
-.photo-reveal.in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 26px)}
-.photo-reveal img{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.16,.84,.24,1)}
+.photo-reveal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .45s ease,transform .55s cubic-bezier(.16,.84,.24,1)}
+.photo-reveal.in{opacity:1;transform:none}
+.photo-reveal img{transform:scale(1.05);transition:transform .7s cubic-bezier(.16,.84,.24,1)}
 .photo-reveal.in img{transform:scale(1)}
-.about-photo.in .photo-sweep::before{animation:photoSweep 1.15s .35s cubic-bezier(.2,.8,.2,1) both}
+.about-photo.in .photo-sweep::before{animation:photoSweep .7s .15s cubic-bezier(.2,.8,.2,1) both}
 @media(max-width:820px){.about-photo{margin:0 auto}}
-h1{animation:titleGlow 3.2s ease-in-out infinite alternate}
-@keyframes titleGlow{from{text-shadow:0 0 0 transparent}to{text-shadow:0 0 26px rgba(200,241,105,.28)}}
+h1{text-shadow:0 0 22px rgba(200,241,105,.18)}
 .dot{animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,241,105,.55)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .typing{margin-top:16px;font-size:17px;color:var(--ink);font-weight:650;min-height:28px}
@@ -137,9 +148,9 @@ h1{animation:titleGlow 3.2s ease-in-out infinite alternate}
 .portrait img{position:relative;z-index:1}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
 .name-tag{z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.project,.stat,.panel,.fact{transform-style:preserve-3d;will-change:transform}
+.project,.stat{transform-style:preserve-3d}
 .project{position:relative}
 .project::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
 .project:hover::after{transform:translateX(120%)}
@@ -164,7 +175,8 @@ h1{animation:titleGlow 3.2s ease-in-out infinite alternate}
 .bolt.b2{right:26%;width:48px;height:130px;top:26px}
 .bolt.flash{animation:boltFlash .55s ease-out}
 @keyframes boltFlash{0%{opacity:0}10%{opacity:1}22%{opacity:.1}36%{opacity:1}100%{opacity:0}}
-.hero>*{position:relative;z-index:1}
+.hero>.thunder,.hero>.bolt{position:absolute;z-index:0}
+.hero>div:not(.thunder){position:relative;z-index:1}
 .shield-ring{position:absolute;border-radius:50%;pointer-events:none;border:3px solid rgba(150,210,255,.95);box-shadow:0 0 0 6px rgba(109,185,255,.28),0 0 0 14px rgba(200,241,105,.16),0 0 26px rgba(109,185,255,.8),inset 0 0 18px rgba(150,210,255,.55);transform:translate(-50%,-50%) scale(.15);opacity:1;animation:shieldOut .7s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes shieldOut{to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
 @media(max-width:820px){.bolt{width:52px;height:140px}}
@@ -201,7 +213,7 @@ h1{animation:titleGlow 3.2s ease-in-out infinite alternate}
 </div>
 <div class="portrait">
 <span class="photo-sweep" aria-hidden="true"></span>
-<img src="photo.jpg?v=3" alt="Shanyam Kumar in a white shirt and black trousers">
+<img src="photo.jpg?v=3" alt="Shanyam Kumar in a white shirt and black trousers" width="820" height="1124" fetchpriority="high" decoding="async">
 <div class="name-tag"><b>Shanyam Kumar</b><span>Jaipur, Rajasthan</span></div>
 </div>
 </div>
@@ -286,7 +298,7 @@ h1{animation:titleGlow 3.2s ease-in-out infinite alternate}
 <div class="eyebrow">About Me</div>
 <h2>Student today.<br>Engineer in the making.</h2>
 <div class="about" style="margin-top:28px">
-<div class="about-photo photo-reveal"><img src="photo.jpg?v=3" alt="Shanyam Kumar in a white shirt and black trousers"><span class="photo-sweep" aria-hidden="true"></span></div>
+<div class="about-photo photo-reveal"><img src="photo.jpg?v=3" alt="Shanyam Kumar in a white shirt and black trousers" width="820" height="1124" loading="lazy" decoding="async"><span class="photo-sweep" aria-hidden="true"></span></div>
 <div>
 <p>I am in my final year of <strong>B.Tech in Computer Science (batch 2027)</strong> at Amity University Rajasthan, Jaipur. My main language is Python, and I have been learning Machine Learning, Data Analysis and backend development with Flask and FastAPI.</p>
 <p>I have done <strong>two internships</strong>, built projects on real data, and I upload my work on GitHub as I learn. Right now I am looking for an <strong>AI Engineer, Python Developer, ML Intern or Data Analyst</strong> role where I can keep learning and do real work.</p>
@@ -373,7 +385,7 @@ function copyLink(){
   var photos=document.querySelectorAll(".photo-reveal");
   if(reduced||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});photos.forEach(function(el){el.classList.add("in")});}
   else{
-    items.forEach(function(el,i){el.classList.add("reveal");el.style.transitionDelay=((i%4)*70)+"ms";});
+    items.forEach(function(el,i){el.classList.add("reveal");el.style.transitionDelay=((i%4)*40)+"ms";});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
     items.forEach(function(el){io.observe(el)});photos.forEach(function(el){io.observe(el)});
   }
@@ -381,7 +393,7 @@ function copyLink(){
   function count(el){
     var target=parseFloat(el.dataset.count),from=parseFloat(el.dataset.from||0),dec=parseInt(el.dataset.dec||0),suf=el.dataset.suffix||"";
     if(reduced){el.textContent=target.toFixed(dec)+suf;return;}
-    var t0=null,dur=1300;
+    var t0=null,dur=750;
     function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/dur,1);k=1-Math.pow(1-k,3);el.textContent=(from+(target-from)*k).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step);}
     requestAnimationFrame(step);
   }
@@ -398,9 +410,9 @@ function copyLink(){
     (function tick(){
       var w=words[wi];
       typed.textContent=w.slice(0,ci);
-      var wait=del?38:72;
-      if(!del&&ci===w.length){wait=1500;del=true;}
-      else if(del&&ci===0){del=false;wi=(wi+1)%words.length;wait=320;}
+      var wait=del?22:42;
+      if(!del&&ci===w.length){wait=950;del=true;}
+      else if(del&&ci===0){del=false;wi=(wi+1)%words.length;wait=180;}
       else{ci+=del?-1:1;}
       setTimeout(tick,wait);
     })();
@@ -459,20 +471,21 @@ function copyLink(){
   if(cv&&!reduced){
     var ctx=cv.getContext("2d"),W,H,pts=[],running=true;
     function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-      var n=innerWidth<700?24:52;pts=[];
+      var n=innerWidth<700?12:34;pts=[];
       for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.4,vx:(Math.random()-.5)*.22,vy:-Math.random()*.3-.05,c:Math.random()<.7?"200,241,105":"109,185,255",a:Math.random()*.55+.2});
     }
     size();addEventListener("resize",size);
     document.addEventListener("visibilitychange",function(){running=!document.hidden;if(running)requestAnimationFrame(draw);});
-    function draw(){
+    var last=0;function draw(ts){
       if(!running)return;
+      if(ts-last<33){requestAnimationFrame(draw);return;}last=ts;
       ctx.clearRect(0,0,W,H);
       pts.forEach(function(p){
         p.x+=p.vx;p.y+=p.vy;
         if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
         if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;
         ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
-        ctx.fillStyle="rgba("+p.c+","+p.a+")";ctx.shadowColor="rgba("+p.c+",.9)";ctx.shadowBlur=7;ctx.fill();ctx.shadowBlur=0;
+        ctx.fillStyle="rgba("+p.c+","+p.a+")";ctx.fill();
       });
       requestAnimationFrame(draw);
     }
